@@ -74,12 +74,6 @@ st.markdown(
         background: transparent !important;
     }
 
-    [data-testid="stSidebar"],
-    [data-testid="stSidebarNav"],
-    [data-testid="stSidebarCollapsedControl"] {
-        display: none !important;
-    }
-
     .block-container {
         max-width: 1200px;
         padding-top: 1.5rem;
@@ -1145,3 +1139,4 @@ render_html(
     </div>
     """
 )
+

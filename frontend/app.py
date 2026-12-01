@@ -1372,20 +1372,6 @@ def account_page():
 # Logged-in Admin / Customer ko sirf apna page milta hai.
 # "Account" page sirf login/signup ke liye hai.
 
-# Sidebar hamesha ke liye hide
-st.markdown(
-    """
-    <style>
-    [data-testid="stSidebar"],
-    [data-testid="stSidebarNav"],
-    [data-testid="stSidebarCollapsedControl"] {
-        display: none !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True
-)
-
 account = st.Page(
     account_page,
     title="Account",
@@ -1441,3 +1427,4 @@ except TypeError:
 # ==========================================
 
 navigation.run()
+
