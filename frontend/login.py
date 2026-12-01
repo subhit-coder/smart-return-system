@@ -1680,7 +1680,7 @@ else:
         customer_page = st.Page(
             "pages/2_Customer.py",
             title="Customer Portal",
-            icon="ðŸ›’",
+            ,
             default=True
         )
 
