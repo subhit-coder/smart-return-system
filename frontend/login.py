@@ -1645,7 +1645,7 @@ def account_page():
 account = st.Page(
     account_page,
     title="Account",
-    icon="ðŸ‘¤"
+    
 )
 
 
