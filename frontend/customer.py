@@ -1,4 +1,4 @@
-
+﻿
 import streamlit as st
 import requests
 
@@ -8,13 +8,13 @@ import requests
 
 st.set_page_config(
     page_title="Smart Return System",
-    page_icon="📦",
+    page_icon="ðŸ“¦",
     layout="wide"
 )
 
-API = "http://127.0.0.1:8000"
+API = "https://smart-return-backend.onrender.com"
 
-st.title("📦 Smart Return & Exchange System")
+st.title("ðŸ“¦ Smart Return & Exchange System")
 st.caption("Smart Product Return Management Portal")
 
 
@@ -23,9 +23,9 @@ st.caption("Smart Product Return Management Portal")
 # =================================
 
 tab1, tab2, tab3 = st.tabs([
-    "🛒 Register Purchase",
-    "🔄 Return / Exchange",
-    "📋 Track Request"
+    "ðŸ›’ Register Purchase",
+    "ðŸ”„ Return / Exchange",
+    "ðŸ“‹ Track Request"
 ])
 
 
@@ -44,14 +44,14 @@ with tab1:
         product_name = st.text_input("Product Name")
 
         price = st.number_input(
-            "Product Price (₹)",
+            "Product Price (â‚¹)",
             min_value=1.0,
             value=1000.0
         )
 
         # MOBILE CAMERA
         original_image = st.camera_input(
-            "📸 Take Original Product Photo",
+            "ðŸ“¸ Take Original Product Photo",
             key="original_camera"
         )
 
@@ -120,7 +120,7 @@ with tab1:
 
                     st.write(
                         "**Price:**",
-                        f"₹{result['price']}"
+                        f"â‚¹{result['price']}"
                     )
 
                     st.image(
@@ -175,7 +175,7 @@ with tab2:
 
         # MOBILE CAMERA
         return_image = st.camera_input(
-            "📸 Take Current Product Photo",
+            "ðŸ“¸ Take Current Product Photo",
             key="return_camera"
         )
 
@@ -239,7 +239,7 @@ with tab2:
 
                     col1.metric(
                         "Product Price",
-                        f"₹{result['purchase_price']}"
+                        f"â‚¹{result['purchase_price']}"
                     )
 
                     col2.metric(
@@ -249,12 +249,12 @@ with tab2:
 
                     col3.metric(
                         "Final Amount",
-                        f"₹{result['final_amount']}"
+                        f"â‚¹{result['final_amount']}"
                     )
 
                     st.write(
                         "Deduction Amount:",
-                        f"₹{result['deduction_amount']}"
+                        f"â‚¹{result['deduction_amount']}"
                     )
 
                     st.write(
@@ -283,7 +283,7 @@ with tab2:
 
 with tab3:
 
-    st.header("📋 Track Your Request")
+    st.header("ðŸ“‹ Track Your Request")
 
     st.write(
         "Enter your Order ID to check your Return / Exchange status."
@@ -355,24 +355,24 @@ with tab3:
                         if status == "Approved":
 
                             st.success(
-                                "✅ Request Approved"
+                                "âœ… Request Approved"
                             )
 
                         elif status == "Rejected":
 
                             st.error(
-                                "❌ Request Rejected"
+                                "âŒ Request Rejected"
                             )
 
                         else:
 
                             st.info(
-                                "⏳ Request Pending"
+                                "â³ Request Pending"
                             )
 
                         st.metric(
                             "Refund Amount",
-                            f"₹{request_data['refund_amount']}"
+                            f"â‚¹{request_data['refund_amount']}"
                         )
 
                         st.write(
@@ -393,3 +393,4 @@ with tab3:
             except requests.exceptions.RequestException as e:
 
                 st.error(f"Backend connection error: {e}")
+

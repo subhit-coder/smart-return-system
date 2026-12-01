@@ -1,4 +1,4 @@
-import os
+﻿import os
 from html import escape
 from urllib.parse import quote
 
@@ -12,12 +12,12 @@ import streamlit as st
 
 st.set_page_config(
     page_title="Customer Portal | Smart Return",
-    page_icon="📦",
+    page_icon="ðŸ“¦",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
 
-API = "http://127.0.0.1:8000"
+API = "https://smart-return-backend.onrender.com"
 
 # Apne login page ka path (main script ke relative)
 LOGIN_PAGE = "app.py"
@@ -506,9 +506,9 @@ def api_error(response):
 
 def money(value):
     try:
-        return f"₹{float(value):,.2f}"
+        return f"â‚¹{float(value):,.2f}"
     except (ValueError, TypeError):
-        return "₹0.00"
+        return "â‚¹0.00"
 
 
 def api_request(method, endpoint, **kwargs):
@@ -537,11 +537,11 @@ def show_status(status):
     status_lower = status.lower()
 
     if status_lower == "approved":
-        css_class, label = "approved", "✅ Request Approved"
+        css_class, label = "approved", "âœ… Request Approved"
     elif status_lower == "rejected":
-        css_class, label = "rejected", "❌ Request Rejected"
+        css_class, label = "rejected", "âŒ Request Rejected"
     else:
-        css_class, label = "pending", "⏳ " + escape(status)
+        css_class, label = "pending", "â³ " + escape(status)
 
     render_html(f'<span class="badge {css_class}">{label}</span>')
 
@@ -677,9 +677,9 @@ render_html(
 # ==========================================
 
 tab1, tab2, tab3 = st.tabs([
-    "🛒 Register Purchase",
-    "🔄 Return / Exchange",
-    "📋 Track Request"
+    "ðŸ›’ Register Purchase",
+    "ðŸ”„ Return / Exchange",
+    "ðŸ“‹ Track Request"
 ])
 
 
@@ -690,7 +690,7 @@ tab1, tab2, tab3 = st.tabs([
 with tab1:
 
     section_heading(
-        "🛒",
+        "ðŸ›’",
         "Register a New Purchase",
         "Add your product details and capture its original condition."
     )
@@ -716,7 +716,7 @@ with tab1:
             )
 
             price = st.number_input(
-                "Product Price (₹)",
+                "Product Price (â‚¹)",
                 key="purchase_price",
                 min_value=1.0,
                 value=1000.0,
@@ -731,7 +731,7 @@ with tab1:
             )
 
             purchase_submit = st.button(
-                "✓ Register Purchase",
+                "âœ“ Register Purchase",
                 key="purchase_submit_btn",
                 type="primary",
                 **STRETCH
@@ -751,10 +751,10 @@ with tab1:
 
                 <div class="list-title">Registration Checklist</div>
 
-                <div class="check-item"><span class="check-mark">✓</span>Enter a unique Order ID</div>
-                <div class="check-item"><span class="check-mark">✓</span>Provide the correct product name</div>
-                <div class="check-item"><span class="check-mark">✓</span>Enter the purchase price</div>
-                <div class="check-item"><span class="check-mark">✓</span>Capture the original product photo</div>
+                <div class="check-item"><span class="check-mark">âœ“</span>Enter a unique Order ID</div>
+                <div class="check-item"><span class="check-mark">âœ“</span>Provide the correct product name</div>
+                <div class="check-item"><span class="check-mark">âœ“</span>Enter the purchase price</div>
+                <div class="check-item"><span class="check-mark">âœ“</span>Capture the original product photo</div>
             </div>
             """
         )
@@ -835,7 +835,7 @@ with tab1:
 with tab2:
 
     section_heading(
-        "🔄",
+        "ðŸ”„",
         "Return or Exchange Product",
         "Submit a request with product details and a current product photo."
     )
@@ -1012,7 +1012,7 @@ with tab2:
 with tab3:
 
     section_heading(
-        "📋",
+        "ðŸ“‹",
         "Track Your Return / Exchange",
         "Check the latest status of your submitted request."
     )
@@ -1026,7 +1026,7 @@ with tab3:
         )
 
         track_submit = st.button(
-            "🔍 Track Request",
+            "ðŸ” Track Request",
             key="track_submit_btn",
             type="primary",
             **STRETCH
@@ -1141,7 +1141,7 @@ st.divider()
 render_html(
     """
     <div class="page-footer">
-        © Smart Return &amp; Exchange System | Customer Portal
+        Â© Smart Return &amp; Exchange System | Customer Portal
     </div>
     """
 )

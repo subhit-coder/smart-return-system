@@ -1,4 +1,4 @@
-
+﻿
 import streamlit as st
 import requests
 import pandas as pd
@@ -14,12 +14,12 @@ from skimage.metrics import structural_similarity as ssim
 
 st.set_page_config(
     page_title="Admin Dashboard | SmartReturn",
-    page_icon="📦",
+    page_icon="ðŸ“¦",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-API_URL = "http://127.0.0.1:8000"
+API_URL = "https://smart-return-backend.onrender.com"
 
 
 # ==========================================
@@ -365,13 +365,13 @@ def logout():
 
 with st.sidebar:
 
-    st.markdown("## 📦 SmartReturn")
+    st.markdown("## ðŸ“¦ SmartReturn")
 
     st.caption("ADMIN CONTROL PANEL")
 
     st.divider()
 
-    st.markdown("### 👤 Administrator")
+    st.markdown("### ðŸ‘¤ Administrator")
 
     st.write(f"**{user.get('name', 'Admin')}**")
 
@@ -379,23 +379,23 @@ with st.sidebar:
 
     st.divider()
 
-    st.markdown("### 🛠️ Dashboard")
+    st.markdown("### ðŸ› ï¸ Dashboard")
 
-    st.caption("📊 System Overview")
-    st.caption("🛒 Purchase Management")
-    st.caption("🔄 Return Management")
-    st.caption("🤖 AI Product Inspection")
+    st.caption("ðŸ“Š System Overview")
+    st.caption("ðŸ›’ Purchase Management")
+    st.caption("ðŸ”„ Return Management")
+    st.caption("ðŸ¤– AI Product Inspection")
 
     st.divider()
 
     if st.button(
-        "🔄 Refresh Dashboard",
+        "ðŸ”„ Refresh Dashboard",
         use_container_width=True
     ):
         st.rerun()
 
     if st.button(
-        "🚪 Logout",
+        "ðŸšª Logout",
         use_container_width=True
     ):
         logout()
@@ -423,7 +423,7 @@ st.markdown(
 )
 
 st.write(
-    f"Welcome back, **{user.get('name', 'Admin')}** 👋"
+    f"Welcome back, **{user.get('name', 'Admin')}** ðŸ‘‹"
 )
 
 
@@ -501,7 +501,7 @@ try:
     # ======================================
 
     st.markdown(
-        '<div class="section-heading">📊 System Overview</div>',
+        '<div class="section-heading">ðŸ“Š System Overview</div>',
         unsafe_allow_html=True
     )
 
@@ -515,22 +515,22 @@ try:
     col1, col2, col3, col4 = st.columns(4)
 
     col1.metric(
-        "🛒 Total Purchases",
+        "ðŸ›’ Total Purchases",
         data.get("total_purchases", len(purchases))
     )
 
     col2.metric(
-        "↩️ Total Returns",
+        "â†©ï¸ Total Returns",
         data.get("total_returns", total_returns)
     )
 
     col3.metric(
-        "🔄 Total Exchanges",
+        "ðŸ”„ Total Exchanges",
         data.get("total_exchanges", total_exchanges)
     )
 
     col4.metric(
-        "⏳ Pending Requests",
+        "â³ Pending Requests",
         data.get("pending_requests", pending_requests)
     )
 
@@ -541,9 +541,9 @@ try:
     # ======================================
 
     purchase_tab, request_tab, manage_tab = st.tabs([
-        "🛒 Purchase History",
-        "🔄 Return / Exchange History",
-        "⚙️ Request Management"
+        "ðŸ›’ Purchase History",
+        "ðŸ”„ Return / Exchange History",
+        "âš™ï¸ Request Management"
     ])
 
     # ======================================
@@ -637,7 +637,7 @@ try:
 
                 # REQUEST DETAILS
 
-                st.markdown("### 📋 Request Details")
+                st.markdown("### ðŸ“‹ Request Details")
 
                 c1, c2, c3 = st.columns(3)
 
@@ -668,14 +668,14 @@ try:
 
                 c3.write("**Refund Amount**")
                 c3.write(
-                    f"₹{safe_number(selected_request.get('refund_amount')):.2f}"
+                    f"â‚¹{safe_number(selected_request.get('refund_amount')):.2f}"
                 )
 
                 st.divider()
 
                 # DESCRIPTION
 
-                st.markdown("### 📝 Customer Description")
+                st.markdown("### ðŸ“ Customer Description")
 
                 with st.container(border=True):
 
@@ -698,7 +698,7 @@ try:
 
                 # IMAGE PATHS
 
-                st.markdown("### 📸 Product Image Verification")
+                st.markdown("### ðŸ“¸ Product Image Verification")
 
                 order_id = selected_request.get("order_id")
 
@@ -727,7 +727,7 @@ try:
 
                 with image_col1:
 
-                    st.markdown("#### 🛒 Original Product")
+                    st.markdown("#### ðŸ›’ Original Product")
 
                     if image_exists(full_original_path):
 
@@ -743,7 +743,7 @@ try:
 
                 with image_col2:
 
-                    st.markdown("#### 🔄 Returned Product")
+                    st.markdown("#### ðŸ”„ Returned Product")
 
                     if image_exists(full_return_path):
 
@@ -761,7 +761,7 @@ try:
 
                 # AI OBJECT DETECTION
 
-                st.markdown("### 🤖 AI Product Object Detection")
+                st.markdown("### ðŸ¤– AI Product Object Detection")
 
                 st.caption(
                     "Run YOLO detection on the returned product image."
@@ -770,7 +770,7 @@ try:
                 if image_exists(full_return_path):
 
                     if st.button(
-                        "🚀 Run AI Detection",
+                        "ðŸš€ Run AI Detection",
                         use_container_width=True,
                         type="primary"
                     ):
@@ -853,7 +853,7 @@ try:
 
                 # IMAGE QUALITY
 
-                st.markdown("### 🔍 Image Quality Analysis")
+                st.markdown("### ðŸ” Image Quality Analysis")
 
                 if image_exists(full_return_path):
 
@@ -900,7 +900,7 @@ try:
 
                 # IMAGE SIMILARITY
 
-                st.markdown("### 🧠 Product Image Similarity")
+                st.markdown("### ðŸ§  Product Image Similarity")
 
                 if (
                     image_exists(full_original_path)
@@ -949,7 +949,7 @@ try:
 
                 # DAMAGE INDICATORS
 
-                st.markdown("### 🔍 Preliminary Damage Indicators")
+                st.markdown("### ðŸ” Preliminary Damage Indicators")
 
                 if image_exists(full_return_path):
 
@@ -985,7 +985,7 @@ try:
 
                 # DIFFERENCE MAP
 
-                st.markdown("### 🧩 Visual Difference Detection")
+                st.markdown("### ðŸ§© Visual Difference Detection")
 
                 if (
                     image_exists(full_original_path)
@@ -1053,7 +1053,7 @@ try:
 
                 # ADMIN DECISION
 
-                st.markdown("### ✅ Administrative Decision")
+                st.markdown("### âœ… Administrative Decision")
 
                 if current_status == "pending":
 
@@ -1066,7 +1066,7 @@ try:
                     with c1:
 
                         if st.button(
-                            "✅ Approve Request",
+                            "âœ… Approve Request",
                             use_container_width=True
                         ):
 
@@ -1091,7 +1091,7 @@ try:
                     with c2:
 
                         if st.button(
-                            "❌ Reject Request",
+                            "âŒ Reject Request",
                             use_container_width=True
                         ):
 
@@ -1166,7 +1166,7 @@ except requests.exceptions.ConnectionError:
 
     st.error(
         "Cannot connect to backend. "
-        "Please start FastAPI on http://127.0.0.1:8000"
+        "Please start FastAPI on https://smart-return-backend.onrender.com"
     )
 
 
@@ -1194,5 +1194,6 @@ except Exception as e:
 st.divider()
 
 st.caption(
-    "© Smart Return & Exchange System | Admin Dashboard"
+    "Â© Smart Return & Exchange System | Admin Dashboard"
 )
+

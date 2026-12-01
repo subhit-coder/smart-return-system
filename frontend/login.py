@@ -1,4 +1,4 @@
-import streamlit as st
+﻿import streamlit as st
 import requests
 import os
 from html import escape
@@ -10,7 +10,7 @@ from html import escape
 
 st.set_page_config(
     page_title="Smart Return | Account",
-    page_icon="📦",
+    page_icon="ðŸ“¦",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
@@ -20,7 +20,7 @@ st.set_page_config(
 # API CONFIGURATION
 # ==========================================
 
-API_URL = "http://127.0.0.1:8000"
+API_URL = "https://smart-return-backend.onrender.com"
 
 
 # ==========================================
@@ -860,7 +860,7 @@ def account_page():
 
         st.markdown(
             """
-            <div class="page-title">👤 Your Account</div>
+            <div class="page-title">ðŸ‘¤ Your Account</div>
             <div class="page-caption">Manage your Smart Return account.</div>
             """,
             unsafe_allow_html=True
@@ -917,7 +917,7 @@ def account_page():
         st.write("")
 
         if st.button(
-            "🚪 Logout",
+            "ðŸšª Logout",
             use_container_width=True
         ):
             logout()
@@ -1175,7 +1175,7 @@ def account_page():
         """
         <div class="topnav" id="top">
         <div class="topnav-inner">
-        <div class="brand">📦 Smart<span>Return</span></div>
+        <div class="brand">ðŸ“¦ Smart<span>Return</span></div>
         <div class="nav-links">
         <a href="#why">Features</a>
         <a href="#how-it-works">How it works</a>
@@ -1183,8 +1183,8 @@ def account_page():
         <a href="#contact">Contact</a>
         </div>
         <div class="nav-right">
-        <a class="nav-item" href="#faq"><span class="ico">💬</span>Help</a>
-        <span class="nav-item"><span class="ico">👤</span>Account</span>
+        <a class="nav-item" href="#faq"><span class="ico">ðŸ’¬</span>Help</a>
+        <span class="nav-item"><span class="ico">ðŸ‘¤</span>Account</span>
         </div>
         </div>
         </div>
@@ -1213,7 +1213,7 @@ def account_page():
                 <div class="banner-text">Returns, exchanges and AI product checks in one place.</div>
                 <span class="banner-pill">Free customer account</span>
                 </div>
-                <div class="banner-art">📦</div>
+                <div class="banner-art">ðŸ“¦</div>
                 </div>
                 <div class="login-heading"><b>Login</b> <span class="or">or</span> <b>Signup</b></div>
                 <div class="login-sub">Access your SmartReturn account with your email.</div>
@@ -1222,8 +1222,8 @@ def account_page():
             )
 
             login_tab, signup_tab = st.tabs([
-                "🔐 Login",
-                "📝 Sign Up"
+                "ðŸ” Login",
+                "ðŸ“ Sign Up"
             ])
 
             # ==================================
@@ -1460,9 +1460,9 @@ def account_page():
     # ======================================
 
     features = [
-        ("🛒", "Purchase Management", "Register and manage your products."),
-        ("🔄", "Easy Returns", "Submit return and exchange requests."),
-        ("🤖", "AI Product Analysis", "Compare original and returned products."),
+        ("ðŸ›’", "Purchase Management", "Register and manage your products."),
+        ("ðŸ”„", "Easy Returns", "Submit return and exchange requests."),
+        ("ðŸ¤–", "AI Product Analysis", "Compare original and returned products."),
     ]
 
     features_html = "".join(
@@ -1482,7 +1482,7 @@ def account_page():
     ]
 
     benefits_html = "".join(
-        f'<div class="benefit"><span class="benefit-check">✓</span>{b}</div>'
+        f'<div class="benefit"><span class="benefit-check">âœ“</span>{b}</div>'
         for b in benefits
     )
 
@@ -1601,7 +1601,7 @@ def account_page():
         <div class="site-footer" id="contact">
         <div class="footer-grid">
         <div>
-        <div class="footer-brand">📦 SmartReturn</div>
+        <div class="footer-brand">ðŸ“¦ SmartReturn</div>
         <div class="footer-about">
         A smarter and simpler way to manage product purchases,
         returns and exchanges.
@@ -1629,7 +1629,7 @@ def account_page():
         </div>
         </div>
         <div class="footer-bottom">
-        <span>© 2026 SmartReturn | Smart Product Return Management</span>
+        <span>Â© 2026 SmartReturn | Smart Product Return Management</span>
         <span>Made for easier returns</span>
         </div>
         </div>
@@ -1645,7 +1645,7 @@ def account_page():
 account = st.Page(
     account_page,
     title="Account",
-    icon="👤"
+    icon="ðŸ‘¤"
 )
 
 
@@ -1666,7 +1666,7 @@ else:
         admin_page = st.Page(
             "pages/1_Admin.py",
             title="Admin Dashboard",
-            icon="🛠️",
+            icon="ðŸ› ï¸",
             default=True
         )
 
@@ -1680,7 +1680,7 @@ else:
         customer_page = st.Page(
             "pages/2_Customer.py",
             title="Customer Portal",
-            icon="🛒",
+            icon="ðŸ›’",
             default=True
         )
 
