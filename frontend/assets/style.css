@@ -1,0 +1,270 @@
+
+/* ==========================================
+   SMART RETURN SYSTEM - LIGHT MODERN THEME
+   ========================================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-light: #eff6ff;
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --radius: 14px;
+}
+
+/* Main application */
+
+.stApp {
+    background: var(--background);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Main content */
+
+.block-container {
+    max-width: 1450px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* Headings */
+
+h1, h2, h3 {
+    color: var(--text) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px;
+}
+
+h1 {
+    font-size: 2.1rem !important;
+}
+
+h2 {
+    font-size: 1.55rem !important;
+}
+
+h3 {
+    font-size: 1.15rem !important;
+}
+
+/* Paragraphs */
+
+p, label, .stMarkdown {
+    color: var(--text);
+}
+
+/* Sidebar */
+
+section[data-testid="stSidebar"] {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+section[data-testid="stSidebar"] > div {
+    padding-top: 1.5rem;
+}
+
+/* Buttons */
+
+.stButton > button,
+.stFormSubmitButton > button {
+    background: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    padding: 0.55rem 1.2rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Inputs */
+
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.stTextInput input:focus,
+.stNumberInput input:focus,
+.stTextArea textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+/* Select boxes */
+
+.stSelectbox div[data-baseweb="select"] > div {
+    background: white;
+    border-color: var(--border);
+    border-radius: 9px;
+}
+
+/* Forms */
+
+[data-testid="stForm"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+}
+
+/* Tabs */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--muted);
+    font-weight: 600;
+    padding: 12px 18px;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--primary) !important;
+    border-bottom-color: var(--primary) !important;
+}
+
+/* Metrics */
+
+[data-testid="stMetric"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--text);
+    font-weight: 750;
+}
+
+/* Dataframes */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Expanders */
+
+[data-testid="stExpander"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+/* Alerts */
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* Images */
+
+[data-testid="stImage"] img {
+    border-radius: 12px;
+}
+
+/* Dividers */
+
+hr {
+    border-color: var(--border);
+}
+
+/* Captions */
+
+.stCaption,
+[data-testid="stCaptionContainer"] {
+    color: var(--muted);
+}
+
+/* File uploader and camera */
+
+[data-testid="stFileUploader"] section,
+[data-testid="stCameraInput"] {
+    background: var(--surface);
+    border: 1px dashed #94a3b8;
+    border-radius: 12px;
+}
+
+/* Login page card helper */
+
+.login-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+/* Dashboard section */
+
+.dashboard-header {
+    background: linear-gradient(120deg, #eff6ff, #ffffff);
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+/* Status labels */
+
+.status-approved {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.status-pending {
+    color: var(--warning);
+    font-weight: 700;
+}
+
+.status-rejected {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.65rem !important;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 12px;
+    }
+}
