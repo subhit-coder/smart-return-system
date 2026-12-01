@@ -1659,7 +1659,7 @@ else:
 
     user = st.session_state.user or {}
 
-    user_role = user.get("role")
+    user_role = str(user.get("role", "")).strip().lower()
 
     if user_role == "admin":
 
@@ -1702,4 +1702,5 @@ else:
 # ==========================================
 
 navigation.run()
+
 
