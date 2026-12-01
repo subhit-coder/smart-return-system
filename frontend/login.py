@@ -1680,7 +1680,6 @@ else:
         customer_page = st.Page(
             "pages/2_Customer.py",
             title="Customer Portal",
-            ,
             default=True
         )
 
@@ -1703,3 +1702,4 @@ else:
 # ==========================================
 
 navigation.run()
+
