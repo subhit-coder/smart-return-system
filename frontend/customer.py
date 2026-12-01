@@ -1,4 +1,5 @@
-﻿
+﻿import os
+
 import streamlit as st
 import requests
 
@@ -12,7 +13,7 @@ st.set_page_config(
     layout="wide"
 )
 
-API = "https://smart-return-backend.onrender.com"
+API = os.getenv("API_URL", "http://127.0.0.1:8000")
 
 st.title("ðŸ“¦ Smart Return & Exchange System")
 st.caption("Smart Product Return Management Portal")
@@ -393,4 +394,5 @@ with tab3:
             except requests.exceptions.RequestException as e:
 
                 st.error(f"Backend connection error: {e}")
+
 

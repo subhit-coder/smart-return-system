@@ -10,9 +10,9 @@ from html import escape
 
 st.set_page_config(
     page_title="Smart Return | Account",
-    page_icon="ðŸ“¦",
+    page_icon=":material/build:",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="expanded"
 )
 
 
@@ -20,7 +20,7 @@ st.set_page_config(
 # API CONFIGURATION
 # ==========================================
 
-API_URL = "https://smart-return-backend.onrender.com"
+API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
 
 
 # ==========================================
@@ -1666,7 +1666,7 @@ else:
         admin_page = st.Page(
             "pages/1_Admin.py",
             title="Admin Dashboard",
-            icon="ðŸ› ï¸",
+            icon=":material/build:",
             default=True
         )
 
@@ -1702,5 +1702,10 @@ else:
 # ==========================================
 
 navigation.run()
+
+
+
+
+
 
 

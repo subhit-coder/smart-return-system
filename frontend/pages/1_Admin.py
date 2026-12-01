@@ -1,4 +1,5 @@
-﻿
+﻿import os
+
 import streamlit as st
 import requests
 import pandas as pd
@@ -19,7 +20,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-API_URL = "https://smart-return-backend.onrender.com"
+API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
 
 
 # ==========================================
@@ -1166,7 +1167,7 @@ except requests.exceptions.ConnectionError:
 
     st.error(
         "Cannot connect to backend. "
-        "Please start FastAPI on https://smart-return-backend.onrender.com"
+        "Please start FastAPI on your configured API_URL."
     )
 
 
@@ -1196,4 +1197,8 @@ st.divider()
 st.caption(
     "Â© Smart Return & Exchange System | Admin Dashboard"
 )
+
+
+
+
 

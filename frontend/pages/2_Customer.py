@@ -17,7 +17,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-API = "https://smart-return-backend.onrender.com"
+API = os.getenv("API_URL", "http://127.0.0.1:8000")
 
 # Apne login page ka path (main script ke relative)
 LOGIN_PAGE = "app.py"
@@ -1139,4 +1139,5 @@ render_html(
     </div>
     """
 )
+
 
